@@ -1,0 +1,44 @@
+{
+  "port": 3000,
+  "host": "0.0.0.0",
+  "pollIntervalMs": 10000,
+  "activityConfig": {
+    "idleThresholdMs": 300000,
+    "audioCheckEnabled": false,
+    "fullscreenCheckEnabled": true,
+    "processCheckEnabled": false,
+    "gameProcesses": [
+      "steam.exe",
+      "EpicGamesLauncher.exe",
+      "RiotClientServices.exe",
+      "LeagueofLegends.exe",
+      "Valorant.exe",
+      "cs2.exe",
+      "dota2.exe",
+      "overwatch.exe",
+      "minecraft.exe",
+      "javaw.exe"
+    ],
+    "mediaProcesses": [
+      "vlc.exe",
+      "chrome.exe",
+      "firefox.exe",
+      "msedge.exe",
+      "spotify.exe",
+      "wmplayer.exe",
+      "mpc-hc64.exe",
+      "mpv.exe"
+    ]
+  },
+  "webhookConfig": {
+    "enabled": false,
+    "onIdle": "http://localhost:8080/start-llm",
+    "onActive": "http://localhost:8080/stop-llm",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "retryAttempts": 3,
+    "retryDelayMs": 1000
+  }
+}
